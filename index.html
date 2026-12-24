@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoltFix Electrician Service — Practice Website</title>
+<meta name="description" content="Sample practice website for an electrician service with service search, estimate calculator and booking form.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="#top">⚡ Volt<span>Fix</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav id="mainNav">
+    <a href="#services">Services</a><a href="#estimate">Estimate</a>
+    <a href="#process">How it works</a><a href="#faq">FAQ</a>
+    <a class="nav-cta" href="#book">Book a Visit</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Sample / practice website — not a real business</p>
+      <h1>Safe wiring, honest estimates, tidy work.</h1>
+      <p>Sample electrician service for homes and small offices: repairs, lighting, fans, switchboards and full safety checks — with a clear estimate before any work starts.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#estimate">Get a sample estimate</a>
+        <a class="btn ghost" href="#services">Browse services</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>Same-day</strong><span>sample slots</span></li>
+        <li><strong>6</strong><span>service types</span></li>
+        <li><strong>30 days</strong><span>sample work warranty</span></li>
+      </ul>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="bolt">⚡</div>
+      <div class="panel"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p>Repairs · Installations · Safety checks</p>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="section-head">
+      <h2>Services</h2>
+      <p>Search the sample service list and filter by category. All prices are sample practice prices.</p>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Search services, e.g. fan, light, wiring…" aria-label="Search services">
+      <div class="filters" id="catFilters" role="group" aria-label="Filter by category">
+        <button class="chip active" data-cat="all">All</button>
+        <button class="chip" data-cat="repair">Repairs</button>
+        <button class="chip" data-cat="install">Installations</button>
+        <button class="chip" data-cat="safety">Safety</button>
+      </div>
+    </div>
+    <div class="grid" id="serviceGrid"></div>
+    <p class="empty" id="emptyMsg" hidden>No sample services match your search. Try a different word or filter.</p>
+  </section>
+
+  <section id="estimate" class="section alt">
+    <div class="section-head">
+      <h2>Estimate calculator</h2>
+      <p>Build a rough sample estimate. Urgent same-day visits add 25%; evening visits add 15%.</p>
+    </div>
+    <form class="calc" id="calcForm">
+      <label>Service
+        <select id="serviceSelect"></select>
+      </label>
+      <label>Quantity / points <input type="number" id="qtyInput" min="1" max="100" value="1"></label>
+      <label>Visit timing
+        <select id="timingSelect">
+          <option value="1">Standard (next available)</option>
+          <option value="1.15">Evening (+15%)</option>
+          <option value="1.25">Urgent same-day (+25%)</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="partsInput"> Include sample parts allowance ($20 per point)</label>
+      <div class="calc-result" id="calcResult" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section id="process" class="section">
+    <div class="section-head"><h2>How a sample visit works</h2></div>
+    <div class="grid steps">
+      <article><span>1</span><h3>Describe the problem</h3><p>Use the booking form below with photos or a short description of the fault.</p></article>
+      <article><span>2</span><h3>Confirm the estimate</h3><p>You approve a sample estimate first. No work starts without your go-ahead.</p></article>
+      <article><span>3</span><h3>Work &amp; test</h3><p>The electrician completes the job, tests every point and cleans up the area.</p></article>
+      <article><span>4</span><h3>Sample warranty</h3><p>Workmanship is covered by a sample 30-day warranty in this practice scenario.</p></article>
+    </div>
+  </section>
+
+  <section id="book" class="section alt">
+    <div class="section-head">
+      <h2>Book a sample visit</h2>
+      <p>This form is a front-end practice demo. It validates your input in the browser and sends nothing anywhere.</p>
+    </div>
+    <form class="booking" id="bookingForm" novalidate>
+      <label>Full name <input type="text" id="nameInput" placeholder="Your name" autocomplete="name"></label>
+      <label>Phone <input type="tel" id="phoneInput" placeholder="03XX-XXXXXXX" autocomplete="tel"></label>
+      <label>Service needed
+        <select id="interestSelect"><option value="">Choose a service…</option></select>
+      </label>
+      <label>Preferred date <input type="date" id="dateInput"></label>
+      <label class="full">Problem details <textarea id="messageInput" rows="3" placeholder="What is not working? Any sparks, smell or tripping breaker?"></textarea></label>
+      <p class="form-msg" id="formMsg" aria-live="polite"></p>
+      <button class="btn primary" type="submit">Request sample visit</button>
+    </form>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="section-head"><h2>Frequently asked questions</h2></div>
+    <div class="faq" id="faqList"></div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>VoltFix Electrician Service</strong> — sample practice website built with HTML, CSS and vanilla JavaScript. All names, prices and details are fictional sample data. For a real electrical emergency, contact a licensed electrician.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
